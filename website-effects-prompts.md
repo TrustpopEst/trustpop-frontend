@@ -163,6 +163,96 @@ Text and buttons are layered above with strong contrast.
 
 ---
 
+## Set C: the "10 effects that don't feel like AI slop" picks
+
+### 18. Liquid cursor reveal
+```
+Stack two layers in [hero]: a calm base layer and a vivid hidden layer (gradient + big headline
+"[TEXT]"). The cursor paints a soft, blobby, liquid mask that reveals the hidden layer. The mask
+is a trail of circles that shrink and fade over ~1s, blurred so blobs merge like liquid.
+Use canvas: draw the reveal layer, then composite with "destination-in" against the mask canvas.
+Idle fallback: a point wanders on its own so touch users and idle visitors still see it.
+```
+
+### 19. Particle assembly
+```
+Render the word "[WORD]" out of 2-4k tiny particles. Sample the text pixels from an offscreen
+canvas to get target points. Particles start scattered, then spring to their targets when the
+section scrolls into view (spring + damping). The cursor repels nearby particles, and clicking
+explodes them outward so they re-assemble. Use canvas 2D, 2-3 brand colours, cap particle count.
+```
+
+### 20. Agentic build
+```
+A split section showing an AI agent building a website live. Left: a monospace log where steps
+type out one by one ("Choosing palette", "Writing headline", "Placing product shot"...) and get a
+check mark. Right: a miniature site preview whose blocks (nav, hero, product, CTA, cards, footer)
+fade/slide in as each step completes, with a labelled "agent cursor" gliding to each block just
+before it appears. Loop with a pause and reset. Pause when off-screen.
+```
+
+### 21. 3D page flythrough
+```
+Make the page a flythrough: a tall sticky section (400vh) where the viewport stays fixed and
+scrolling moves a camera forward through a 3D space. Place 5-7 content panels and decorative rings
+at increasing negative translateZ with a perspective stage. On scroll, add the progress to each
+element's Z, fade elements in from the distance and out as they pass the camera. CSS 3D only
+(perspective + translate3d), no library. Don't use overflow:hidden on sticky ancestors (use clip).
+```
+
+### 22. Object click momentum
+```
+Add a 3D object (cube/die/product) in an arena. Dragging picks it up and releasing throws it with
+the pointer velocity. It keeps moving, spinning with angular velocity based on the throw, bounces
+off the walls and slowly loses energy (friction). A plain click gives it a random kick and spin.
+Use a CSS 3D cube with requestAnimationFrame physics: position, velocity, rotation, damping.
+```
+
+### 23. Hyperspace tunnel
+```
+Full-screen canvas starfield in 3D: 600-800 stars with x, y, z that move toward the camera and
+draw as streaks from previous to current projected position. Idle = slow drift. Press and hold (or
+tap and hold) = "jump to hyperspace": speed ramps up, streaks lengthen, colour shifts from white to
+blue/violet, and a soft radial vignette pulses. Pointer position steers the vanishing point.
+```
+
+### 24. 3D product flip
+```
+Build a product box as a real CSS 3D cuboid (front, back, left, right, top, bottom faces with proper
+translateZ/rotate transforms). Pin the section (sticky, ~250vh) and tie the rotation to scroll
+progress: the box turns from the front face to the back face. As it turns, the copy next to it
+crossfades from "[FRONT HEADLINE]" to "Read the back." with the ingredient/spec list. Add a soft
+floor shadow that stretches as the box turns.
+```
+
+### 25. Grain dissolve reveal
+```
+Transition between two images/scenes with a grainy dissolve. Render low-res (about 480x300) on
+canvas and scale up with pixelated smoothing for a film-grain look. Build a noise map (random +
+low-frequency clumps), then for each pixel show scene B when noise < progress, scene A otherwise.
+A thin warm "burn" band along the dissolve edge. Click/tap toggles; progress eases toward the target.
+```
+
+### 26. Colour flood transition
+```
+Clicking [button] floods the page with the next colour theme: a full-section circle (CSS
+clip-path: circle(0 at click-x click-y) -> circle(farthest-corner)) expands from exactly where the
+user clicked, ~1s cubic-bezier(.7,0,.2,1). The overlay contains the new headline/text in the new
+foreground colour. When finished, commit the new theme to the base layer and reset the overlay.
+Button uses mix-blend-mode: difference so it's always visible.
+```
+
+### 27. Brushstroke transition
+```
+Transition between two full-screen scenes using painted brushstrokes. Draw 5-7 horizontal bands
+across the screen, each made of ~25 bristle lines with slightly different lengths, widths and
+wobble, staggered so they sweep in alternate directions. Accumulate them into a mask canvas and
+composite scene B through it ("destination-in") over scene A. When finished, scene B becomes the
+base. Trigger on click/button.
+```
+
+---
+
 ## Prompt for generating even more effects
 ```
 Think of 10 more signature website effects (scroll, cursor, WebGL, typography) that a standard
