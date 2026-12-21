@@ -49,6 +49,13 @@ GUIDES = [
 ]
 
 
+INTRO = '''<div class="intro" id="intro" aria-hidden="true"><i class="ic ic-l"></i><i class="ic ic-r"></i>
+<div class="intro-c"><span class="logo-gold intro-logo" style="--logo:url(__P__img/PA-logo.png)"></span><b class="intro-line"></b><p class="intro-tag">Kolm sammu · Üks rituaal</p></div>
+<button class="intro-skip" type="button">Jäta vahele</button></div>
+<script>(function(){var d=document.documentElement,i=document.getElementById('intro');try{if(sessionStorage.getItem('pa-intro')||matchMedia('(prefers-reduced-motion:reduce)').matches){i.remove();return}}catch(e){}
+d.classList.add('intro-on');function end(){if(!i.parentNode)return;i.classList.add('out');d.classList.remove('intro-on');try{sessionStorage.setItem('pa-intro','1')}catch(e){}setTimeout(function(){i.remove()},1400)}
+setTimeout(end,3300);i.querySelector('.intro-skip').onclick=end;})();</script>'''
+
 def shell(depth, title, desc, body, current='', hero_home=False, og=None, extra_css='', extra_js='', body_class=''):
     P = '../' * depth
     nav = ''.join(f'<a href="{P}{h}"{" aria-current=page" if h == current else ""}>{t}</a>' for h, t in NAV)
@@ -70,6 +77,7 @@ def shell(depth, title, desc, body, current='', hero_home=False, og=None, extra_
 {extra_css and f'<link rel="stylesheet" href="{P}{extra_css}">'}
 </head>
 <body{(' class="' + ('home ' if hero_home else '') + body_class + '"') if (hero_home or body_class) else ''}>
+{INTRO.replace('__P__',P) if hero_home else ''}
 <a class="skip" href="#main">Jäta vahele ja tutvu sisuga</a>
 <div class="bar">TASUTA tarne pakiautomaati alates 45 € · 60 päeva tasuta tagastusõigus · Osta kohe, maksa hiljem</div>
 <header class="nav" id="nav">

@@ -453,3 +453,22 @@ details>div p{margin-bottom:.7rem}
 .nav nav{margin-left:auto}
 .nav .lang{margin-left:0}
 @media(max-width:960px){.nav .lang{margin-left:auto}.nav .btn-sm{margin-left:0}}
+
+/* intro */
+html.intro-on{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;pointer-events:all}
+.intro .ic{position:absolute;top:0;bottom:0;width:50.2%;background:radial-gradient(120% 90% at 50% 50%,#3a1015,#1b0709);transition:transform 1.2s cubic-bezier(.77,0,.18,1) .15s}
+.intro .ic-l{left:0}.intro .ic-r{right:0}
+.intro.out .ic-l{transform:translateX(-101%)}.intro.out .ic-r{transform:translateX(101%)}
+.intro-c{position:relative;text-align:center;display:grid;justify-items:center;gap:1.3rem;transition:opacity .6s,transform .9s}
+.intro.out .intro-c{opacity:0;transform:scale(1.08)}
+.intro-logo{width:clamp(220px,40vw,520px);opacity:0;transform:scale(.94);animation:inLogo 1.4s .3s cubic-bezier(.2,.7,.2,1) forwards,logoShimmer 2.4s .5s ease-in-out infinite}
+.intro-line{height:1px;width:0;background:linear-gradient(90deg,transparent,#e8cf8f,transparent);animation:inLine 1.3s 1s ease forwards}
+.intro-tag{font:italic 300 clamp(1.05rem,2vw,1.5rem) var(--serif,'Cormorant Garamond',serif);letter-spacing:.22em;text-transform:uppercase;color:#d9bf7f;opacity:0;animation:inTag 1s 1.7s ease forwards;margin:0;font-style:normal;font-family:var(--sans);font-size:.78rem}
+.intro-skip{position:absolute;right:1.5rem;bottom:1.5rem;background:none;border:1px solid rgba(201,163,90,.5);color:#d9bf7f;font:500 .68rem var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:.55rem 1rem;border-radius:999px;cursor:pointer;opacity:0;animation:inTag .8s 1s forwards}
+.intro-skip:hover{background:var(--goldgrad);color:#2b0e10}
+.intro.out .intro-skip{display:none}
+.intro.out{pointer-events:none}
+@keyframes inLogo{to{opacity:1;transform:none}}
+@keyframes inLine{to{width:min(60vw,420px)}}
+@keyframes inTag{to{opacity:1}}
