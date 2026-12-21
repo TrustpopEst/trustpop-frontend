@@ -411,3 +411,6 @@ details>div p{margin-bottom:.7rem}
 }
 @media(prefers-reduced-motion:reduce){.hero-product img,.hero-product .orb{animation:none}}
 @media(max-width:960px){.scroll-cue{display:none}}
+
+.badge b{font-size:1.9rem;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.1em}
+.badge em{font:italic 400 1rem var(--serif);color:var(--cream);opacity:.85;margin:.2rem 0 .5rem}
