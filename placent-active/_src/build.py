@@ -71,7 +71,7 @@ def shell(depth, title, desc, body, current='', hero_home=False, og=None):
 <a class="skip" href="#main">Jäta vahele ja tutvu sisuga</a>
 <div class="bar">TASUTA tarne pakiautomaati alates 45 € · 60 päeva tasuta tagastusõigus · Osta kohe, maksa hiljem</div>
 <header class="nav" id="nav">
-  <a class="logo" href="{P}index.html" aria-label="Placent Active"><img src="{P}img/PA-logo.png" alt="Placent Active" width="230" height="22"></a>
+  <a class="logo" href="{P}index.html" aria-label="Placent Active"><span class="logo-gold" role="img" aria-label="Placent Active" style="--logo:url({P}img/PA-logo.png)"></span></a>
   <nav aria-label="Peamenüü">{nav}</nav>
   <a class="btn btn-sm" href="{P}pood.html">OSTA</a>
   <button class="burger" id="burger" aria-label="Menüü" aria-expanded="false"><span></span><span></span></button>
@@ -82,7 +82,7 @@ def shell(depth, title, desc, body, current='', hero_home=False, og=None):
 </main>
 <footer class="footer">
   <div class="foot-grid">
-    <div><img src="{P}img/PA-logo.png" alt="Placent Active" width="200" height="19">
+    <div><span class="logo-gold sm" role="img" aria-label="Placent Active" style="--logo:url({P}img/PA-logo.png)"></span>
       <p>Juuksehooldus platsentaekstraktiga. Valmistatud Itaalias. Apteekrite soovitus aastast 2008.</p></div>
     <div><h4>Pood</h4><a href="{P}pood.html">Kõik tooted</a><a href="{P}tooted/juuksekasvu-enimmuudud.html">Enimmüüdud komplekt</a><a href="{P}tooted/juuksekasvu-seerum.html">Seerum</a><a href="{P}edasimuujad.html">Edasimüüjad</a></div>
     <div><h4>Juhendid</h4>{''.join(f'<a href="{P}{h}">{t}</a>' for h, t in GUIDES)}<a href="{P}kkk.html">KKK</a></div>

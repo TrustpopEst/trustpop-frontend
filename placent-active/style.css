@@ -437,3 +437,11 @@ details>div p{margin-bottom:.7rem}
   .hero-title{font-size:clamp(3rem,13vw,5.5rem)}
 }
 @media(prefers-reduced-motion:reduce){.arch{animation:none}}
+
+/* shimmering gold logo */
+.logo-gold{display:block;width:clamp(150px,16vw,230px);aspect-ratio:775/75;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;
+  background:linear-gradient(105deg,#9b7430 0%,#c9a35a 28%,#fff3c4 42%,#f1dca4 50%,#c9a35a 62%,#9b7430 100%);background-size:260% 100%;animation:logoShimmer 4.5s ease-in-out infinite}
+.logo-gold.sm{width:210px;margin-bottom:1rem}
+@keyframes logoShimmer{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+.nav:not(.solid) .logo img,.nav .logo img{filter:none}
+@media(prefers-reduced-motion:reduce){.logo-gold{animation:none;background-position:30% 0}}
