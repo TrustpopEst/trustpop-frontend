@@ -6,28 +6,25 @@
 <title>Placent Active — Kolm sammu tervemate juusteni</title>
 <meta name="description" content="Juuksehooldus platsentaekstraktiga. Šampoon, palsam ja seerum — valmistatud Itaalias, soovitatud apteekrite poolt aastast 2008.">
 <meta name="theme-color" content="#52171c">
+<meta property="og:title" content="Placent Active — Kolm sammu tervemate juusteni"><meta property="og:description" content="Juuksehooldus platsentaekstraktiga. Šampoon, palsam ja seerum — valmistatud Itaalias, soovitatud apteekrite poolt aastast 2008.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.png">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Jäta vahele ja tutvu sisuga</a>
-<div class="bar">TASUTA tarne pakiautomaati alates 45 € · 60 päeva tasuta tagastusõigus</div>
-
+<div class="bar">TASUTA tarne pakiautomaati alates 45 € · 60 päeva tasuta tagastusõigus · Osta kohe, maksa hiljem</div>
 <header class="nav" id="nav">
-  <a class="logo" href="#top" aria-label="Placent Active"><img src="img/PA-logo.png" alt="Placent Active" width="230" height="22"></a>
-  <nav aria-label="Peamenüü">
-    <a href="#rutiin">Rutiin</a>
-    <a href="#koostis">Koostis</a>
-    <a href="#teekond">Teekond</a>
-    <a href="#poed">E-pood</a>
-    <a href="#tagasiside">Tagasiside</a>
-  </nav>
-  <a class="btn btn-sm" href="https://placentactive.ee/collections/koik-tooted">E-POOD</a>
+  <a class="logo" href="index.html" aria-label="Placent Active"><img src="img/PA-logo.png" alt="Placent Active" width="230" height="22"></a>
+  <nav aria-label="Peamenüü"><a href="pood.html">E-pood</a><a href="platsenta-ekstrakt.html">Platsentaekstrakt</a><a href="juuksehooldusrutiin.html">Rutiin</a><a href="kkk.html">KKK</a><a href="blogi.html">Blogi</a><a href="meie-lugu.html">Meie lugu</a></nav>
+  <a class="btn btn-sm" href="pood.html">OSTA</a>
+  <button class="burger" id="burger" aria-label="Menüü" aria-expanded="false"><span></span><span></span></button>
 </header>
-
+<div class="mnav" id="mnav"><a href="pood.html">E-pood</a><a href="platsenta-ekstrakt.html">Platsentaekstrakt</a><a href="juuksehooldusrutiin.html">Rutiin</a><a href="kkk.html">KKK</a><a href="blogi.html">Blogi</a><a href="meie-lugu.html">Meie lugu</a><a href="kontakt.html">Kontakt</a><a href="edasimuujad.html">Edasimüüjad</a></div>
 <main id="main">
+
 <!-- HERO -->
 <section class="hero" id="top">
   <canvas id="silk" aria-hidden="true"></canvas>
@@ -44,7 +41,7 @@
       <li>Taasta elujõud ja sära</li>
     </ul>
     <div class="hero-cta reveal">
-      <a class="btn btn-light" href="#poed">VAATA KÕIKI TOOTEID</a>
+      <a class="btn btn-light" href="pood.html">VAATA KÕIKI TOOTEID</a>
       <a class="link-light" href="#rutiin">Leia oma rutiin ↓</a>
     </div>
   </div>
@@ -74,19 +71,19 @@
     <h2 class="display reveal">Šampoon, palsam <em>ja seerum</em></h2>
     <p class="lead reveal">Kolm sammu sinu juuksehooldusrutiini. Vali üksiktoode või leia endale sobiv komplekt.</p>
     <div class="cards">
-      <a class="card reveal" href="https://placentactive.ee/products/juuksekasvu-seerumikuur">
+      <a class="card reveal" href="tooted/juuksekasvu-seerumikuur.html">
         <span class="num">I</span>
         <h3>Seerumikuur</h3>
         <p>Vali 3 või 6 kuu seerumikogus järjepidevaks hoolduseks.</p>
         <span class="more">Vaata kuuri →</span>
       </a>
-      <a class="card card-dark reveal" href="https://placentactive.ee/products/juuksekasvu-enimmuudud">
+      <a class="card card-dark reveal" href="tooted/juuksekasvu-enimmuudud.html">
         <span class="num">II</span>
         <h3>Täielik hooldusrutiin</h3>
         <p>250 ml šampoon, palsam ja seerum meie enimmüüdud komplektis.</p>
         <span class="more">Vaata komplekti →</span>
       </a>
-      <a class="card reveal" href="https://placentactive.ee/products/vaike-sampooni-palsami-komplekt">
+      <a class="card reveal" href="tooted/vaike-sampooni-palsami-komplekt.html">
         <span class="num">III</span>
         <h3>Igapäevane hooldus</h3>
         <p>250 ml šampoon ja palsam igapäevaseks pesu- ja hooldusrutiiniks.</p>
@@ -119,10 +116,22 @@
         <div><h3>Glütseriin</h3><p>Niisutab ja tugevdab juukseid ning vähendab murdumist. Tõmbab niiskust õhust ja hoiab juuste niiskustasakaalu — tulemuseks on siledamad, säravamad ja paremini hallatavad juuksed.</p></div>
       </article>
     </div>
-    <a class="link-light reveal" href="https://placentactive.ee/pages/platsenta-ekstrakt">Loe lähemalt platsentaekstraktist →</a>
+    <a class="link-light reveal" href="platsenta-ekstrakt.html">Loe lähemalt platsentaekstraktist →</a>
   </div>
 </section>
 
+<aside class="ad" aria-label="Reklaam: Osta kohe, maksa hiljem">
+  <div class="ad-card">
+    <a class="ad-img" href="kkk.html#maksmine"><img src="img/inBank_kodulehe_banner_2_desktop-b7a26.jpg" alt="Inbank: osta kohe, maksa hiljem — 0% intress, 0% lisatasu, 0 € tagasiraha" loading="lazy" width="600" height="600"></a>
+    <div class="ad-copy">
+      <p class="eyebrow">Inbank</p>
+      <h2 class="display">Osta kohe, <em>maksa hiljem!</em></h2>
+      <p>Kvaliteetne juuksehooldus peab kõigile kättesaadav olema. Vali maksmisel Inbank maksa hiljem — ilma lisatasudeta.</p>
+      <ul><li>Maksa 30 päeva jooksul, ilma lisatasudeta</li><li>Maksa 3-s võrdses osas — esimene makse järgneval kuul, 0% intress</li></ul>
+      <a class="btn btn-light" href="kkk.html#maksmine">LOE LÄHEMALT</a>
+    </div>
+  </div>
+</aside>
 <!-- JOURNEY + POND RIPPLE -->
 <section class="section journey" id="teekond">
   <div class="wrap two">
@@ -152,41 +161,48 @@
     <p class="lead reveal">Laos olevate toodete tarneaeg kuni 3 tööpäeva.</p>
     <div class="products">
       <article class="product reveal">
-        <a href="https://placentactive.ee/products/suur-enimmuudud-komplekt"><div class="pic"><img src="img/best.jpg" alt="Suur enimmüüdud komplekt" loading="lazy" width="600" height="600"></div></a>
+        <a href="tooted/suur-enimmuudud-komplekt.html"><div class="pic"><img src="img/best.jpg" alt="Suur enimmüüdud komplekt" loading="lazy" width="600" height="600"></div></a>
         <span class="tag">Enimmüüdud</span>
         <h3>Suur enimmüüdud komplekt</h3>
         <p>2 × 250 ml šampoon ja palsam + 2 karpi seerumit</p>
         <div class="price"><b>118,80 €</b></div>
-        <a class="btn btn-sm btn-dark" href="https://placentactive.ee/products/suur-enimmuudud-komplekt">LISA OSTUKORVI</a>
+        <a class="btn btn-sm btn-dark" href="tooted/suur-enimmuudud-komplekt.html">LISA OSTUKORVI</a>
       </article>
       <article class="product reveal">
-        <a href="https://placentactive.ee/products/suur-stardikomplekt"><div class="pic"><img src="img/bigstart.jpg" alt="Suur stardikomplekt" loading="lazy" width="600" height="600"></div></a>
+        <a href="tooted/suur-stardikomplekt.html"><div class="pic"><img src="img/bigstart.jpg" alt="Suur stardikomplekt" loading="lazy" width="600" height="600"></div></a>
         <h3>Suur stardikomplekt</h3>
         <p>500 ml šampoon ja palsam + 6 karpi seerumit</p>
         <div class="price"><b>190,90 €</b></div>
-        <a class="btn btn-sm btn-dark" href="https://placentactive.ee/products/suur-stardikomplekt">LISA OSTUKORVI</a>
+        <a class="btn btn-sm btn-dark" href="tooted/suur-stardikomplekt.html">LISA OSTUKORVI</a>
       </article>
       <article class="product reveal">
-        <a href="https://placentactive.ee/products/suur-juuksekasvu-seerumi-kuur"><div class="pic"><img src="img/serum6.jpg" alt="Seerumi kuur 6 kuud" loading="lazy" width="600" height="600"></div></a>
+        <a href="tooted/suur-juuksekasvu-seerumi-kuur.html"><div class="pic"><img src="img/serum6.jpg" alt="Seerumi kuur 6 kuud" loading="lazy" width="600" height="600"></div></a>
         <span class="tag">Soodushind</span>
         <h3>Juuksekasvu seerumi kuur (6 kuud)</h3>
         <p>6 karpi seerumit</p>
         <div class="price"><b>106,60 €</b><s>125,40 €</s></div>
-        <a class="btn btn-sm btn-dark" href="https://placentactive.ee/products/suur-juuksekasvu-seerumi-kuur">LISA OSTUKORVI</a>
+        <a class="btn btn-sm btn-dark" href="tooted/suur-juuksekasvu-seerumi-kuur.html">LISA OSTUKORVI</a>
       </article>
       <article class="product reveal">
-        <a href="https://placentactive.ee/products/juuksekasvu-stardikomplekt"><div class="pic"><img src="img/start.jpg" alt="Stardikomplekt" loading="lazy" width="600" height="600"></div></a>
+        <a href="tooted/juuksekasvu-stardikomplekt.html"><div class="pic"><img src="img/start.jpg" alt="Stardikomplekt" loading="lazy" width="600" height="600"></div></a>
         <span class="tag">Soodushind</span>
         <h3>Stardikomplekt</h3>
         <p>250 ml šampoon ja palsam + 3 karpi seerumit</p>
         <div class="price"><b>96,15 €</b><s>101,20 €</s></div>
-        <a class="btn btn-sm btn-dark" href="https://placentactive.ee/products/juuksekasvu-stardikomplekt">LISA OSTUKORVI</a>
+        <a class="btn btn-sm btn-dark" href="tooted/juuksekasvu-stardikomplekt.html">LISA OSTUKORVI</a>
       </article>
     </div>
   </div>
 </section>
 
-<!-- REVIEWS -->
+<section class="section videos" id="video">
+  <div class="wrap"><p class="eyebrow reveal">Näe ise</p><h2 class="display reveal">Placent Active <em>liikumises</em></h2></div>
+  <div class="vid-row"><figure class="vid"><video muted loop playsinline preload="none" poster="vid/serum-pour.jpg" data-src="vid/serum-pour.mp4" aria-label="Seerumikarp ja ampullid"></video><figcaption>Seerumikarp ja ampullid</figcaption></figure><figure class="vid"><video muted loop playsinline preload="none" poster="vid/growth-5-weeks.jpg" data-src="vid/growth-5-weeks.mp4" aria-label=""></video></figure><figure class="vid"><video muted loop playsinline preload="none" poster="vid/hair-flow.jpg" data-src="vid/hair-flow.mp4" aria-label="Pehmed, terved juuksed"></video><figcaption>Pehmed, terved juuksed</figcaption></figure><figure class="vid"><video muted loop playsinline preload="none" poster="vid/box-black.jpg" data-src="vid/box-black.mp4" aria-label="Hair care vials"></video><figcaption>Hair care vials</figcaption></figure></div>
+</section><section class="section gal">
+  <div class="wrap"><p class="eyebrow dark reveal">Tulemused</p><h2 class="display reveal">Enne ja <em>pärast</em></h2></div>
+  <div class="gal-row"><figure class="reveal"><img src="img/l/blonde-before-after.jpg" alt="Enne ja pärast — heledad juuksed" loading="lazy"></figure><figure class="reveal"><img src="img/l/red-before-after.jpg" alt="Enne ja pärast — punased juuksed" loading="lazy"></figure><figure class="reveal"><img src="img/l/men-before-after.jpg" alt="Enne ja pärast — peanahk" loading="lazy"></figure><figure class="reveal"><img src="img/l/wash.jpg" alt="Šampooni kasutamine" loading="lazy"></figure><figure class="reveal"><img src="img/l/serum-girl.jpg" alt="Seerumi pealekandmine" loading="lazy"></figure><figure class="reveal"><img src="img/l/comb.jpg" alt="Siidised juuksed" loading="lazy"></figure></div>
+  <div class="wrap"><p class="fine">Tulemused on individuaalsed.</p></div>
+</section><!-- REVIEWS -->
 <section class="section reviews" id="tagasiside">
   <div class="wrap">
     <p class="eyebrow reveal">05 — Klientide tagasiside</p>
@@ -201,7 +217,9 @@
   </div>
 </section>
 
-<!-- PROMISES -->
+<section class="section"><div class="wrap"><p class="eyebrow dark reveal">Blogi</p><h2 class="display reveal">Juuksehoolduse <em>nipid</em></h2>
+  <div class="posts three"><article class="post reveal"><a href="blogi/juuksed-paksemaks-uks-kaks-kolm.html"><div class="pic"><img src="img/b/16_881758f0-dc3d-46a3-a898-ae5a136be472-b6947.jpg" alt="" loading="lazy"></div></a><time>14. märts 2025</time><h3><a href="blogi/juuksed-paksemaks-uks-kaks-kolm.html">Juuksed paksemaks üks, kaks, kolm</a></h3></article><article class="post reveal"><a href="blogi/pikad-juuksed-kas-head-geenid-voi-oige-juuksehooldus.html"><div class="pic"><img src="img/b/15_db8312f5-fc98-45d0-9347-2f5810a8ff30-f6c87.jpg" alt="" loading="lazy"></div></a><time>14. märts 2025</time><h3><a href="blogi/pikad-juuksed-kas-head-geenid-voi-oige-juuksehooldus.html">Pikad juuksed – kas head geenid või õige juuksehooldus?</a></h3></article><article class="post reveal"><a href="blogi/juuksekasvu-soodustavad-tooted-kas-tead-koiki-voimalusi.html"><div class="pic"><img src="img/b/14_80b35f7e-7d79-43c4-b8e1-3ab8fe3b8efc-00a25.jpg" alt="" loading="lazy"></div></a><time>14. märts 2025</time><h3><a href="blogi/juuksekasvu-soodustavad-tooted-kas-tead-koiki-voimalusi.html">Juuksekasvu soodustavad tooted – kas tead kõiki võimalusi?</a></h3></article></div>
+  <p style="margin-top:2rem"><a class="link-dark" href="blogi.html">Kõik artiklid →</a></p></div></section><!-- PROMISES -->
 <section class="section promises">
   <div class="wrap">
     <p class="eyebrow dark reveal">06 — Itaalia kvaliteet</p>
@@ -217,21 +235,25 @@
 <section class="final">
   <div class="wrap">
     <h2 class="display reveal">Juuksehooldus, mis <em>ületab ootused!</em></h2>
-    <a class="btn btn-light reveal" href="https://placentactive.ee/collections/koik-tooted">VAATA KÕIKI TOOTEID</a>
+    <a class="btn btn-light reveal" href="pood.html">VAATA KÕIKI TOOTEID</a>
     <form class="news reveal" onsubmit="event.preventDefault();this.querySelector('button').textContent='TÄNAME!'">
       <label for="em">Liitu uudiskirjaga — saa esimesena teada pakkumistest ja juuksehooldusnippidest.</label>
       <div><input id="em" type="email" required placeholder="Sisesta oma e-post" autocomplete="email"><button class="btn btn-light btn-sm">LIITU</button></div>
     </form>
   </div>
 </section>
+
 </main>
-
 <footer class="footer">
-  <img src="img/PA-logo.png" alt="Placent Active" width="200" height="19">
-  <p>Placent Store OÜ · Registrikood 17654102 · Pärnu mnt 18, 10141 Tallinn</p>
-  <p><a href="mailto:info@placentactive.ee">info@placentactive.ee</a> · Klienditugi: E–R kell 10:00–16:00</p>
+  <div class="foot-grid">
+    <div><img src="img/PA-logo.png" alt="Placent Active" width="200" height="19">
+      <p>Juuksehooldus platsentaekstraktiga. Valmistatud Itaalias. Apteekrite soovitus aastast 2008.</p></div>
+    <div><h4>Pood</h4><a href="pood.html">Kõik tooted</a><a href="tooted/juuksekasvu-enimmuudud.html">Enimmüüdud komplekt</a><a href="tooted/juuksekasvu-seerum.html">Seerum</a><a href="edasimuujad.html">Edasimüüjad</a></div>
+    <div><h4>Juhendid</h4><a href="juuksehooldusrutiin.html">Juuksehooldusrutiin: kolm sammu</a><a href="seerumi-juhend.html">Seerum: pakendid ja kasutamine</a><a href="ampullide-kasutamine.html">Kuidas kasutada ampulle?</a><a href="sampooni-valimine.html">Šampoon: 250 ml või 500 ml?</a><a href="palsami-valimine.html">Palsam: valimine ja kasutamine</a><a href="kkk.html">KKK</a></div>
+    <div><h4>Info</h4><a href="meie-lugu.html">Meie lugu</a><a href="blogi.html">Blogi</a><a href="kontakt.html">Kontakt</a><a href="loosi-tingimused.html">Jõululoosi tingimused</a></div>
+  </div>
+  <p class="legal">Placent Store OÜ · Registrikood 17654102 · Pärnu mnt 18, 10141 Tallinn · <a href="mailto:info@placentactive.ee">info@placentactive.ee</a> · Klienditugi: E–R kell 10:00–16:00</p>
 </footer>
-
 <script src="script.js"></script>
 </body>
 </html>

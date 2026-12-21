@@ -23,7 +23,7 @@
 
   /* ================= SILK ================= */
   (function silk() {
-    const c = document.getElementById('silk'), g = c.getContext('2d');
+    const c = document.getElementById('silk'); if (!c) return; const g = c.getContext('2d');
     let w, h, dpr, t = 0;
     const m = { x: .5, y: .5, tx: .5, ty: .5 };
     const bands = 9;
@@ -79,6 +79,7 @@
   /* ================= POND RIPPLE (WebGL) ================= */
   (function pond() {
     const wrap = document.querySelector('.ripple-wrap'), c = document.getElementById('pond'), img = document.getElementById('pond-src');
+    if (!wrap || !c) return;
     const gl = c.getContext('webgl', { antialias: false, premultipliedAlpha: false });
     if (!gl) return;
     const N = 8; // max simultaneous drops
@@ -144,6 +145,7 @@
   /* ================= QUOTES ================= */
   (function quotes() {
     const qs = [...document.querySelectorAll('.quote')], dots = document.getElementById('dots');
+    if (!qs.length) return;
     let i = 0, timer;
     const btns = qs.map((_, n) => {
       const b = document.createElement('button'); b.setAttribute('aria-label', 'Arvustus ' + (n + 1));
@@ -153,4 +155,32 @@
     const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go((i + 1) % qs.length), 6500); };
     go(0); restart();
   })();
+
+  /* ================= MOBILE NAV ================= */
+  const burger = document.getElementById('burger'), mnav = document.getElementById('mnav');
+  if (burger) {
+    burger.onclick = () => {
+      const o = mnav.classList.toggle('open'); burger.setAttribute('aria-expanded', o);
+      document.body.style.overflow = o ? 'hidden' : '';
+    };
+    mnav.querySelectorAll('a').forEach(a => a.onclick = () => { mnav.classList.remove('open'); burger.setAttribute('aria-expanded', false); document.body.style.overflow = ''; });
+  }
+
+  /* ================= LAZY VIDEO: load & play only when visible ================= */
+  const vio2 = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) {
+      if (!v.src && v.dataset.src) v.src = v.dataset.src;
+      if (!reduce) v.play().catch(() => {});
+    } else v.pause();
+  }), { threshold: .35 });
+  document.querySelectorAll('video[data-src]').forEach(v => { v.controls = reduce; vio2.observe(v); });
+
+  /* ================= PRODUCT GALLERY ================= */
+  const gm = document.getElementById('gmain');
+  document.querySelectorAll('.th').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.th').forEach(x => x.classList.toggle('on', x === b));
+    gm.style.opacity = 0; const src = b.querySelector('img').src;
+    setTimeout(() => { gm.src = src; gm.style.opacity = 1; }, 180);
+  });
 })();
