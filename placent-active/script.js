@@ -183,4 +183,13 @@
     gm.style.opacity = 0; const src = b.querySelector('img').src;
     setTimeout(() => { gm.src = src; gm.style.opacity = 1; }, 180);
   });
+
+  /* ================= HERO PRODUCT PARALLAX ================= */
+  const hp = document.querySelector('.hero-product');
+  if (hp && !reduce && matchMedia('(pointer:fine)').matches) {
+    addEventListener('pointermove', e => {
+      hp.style.setProperty('--px', (e.clientX / innerWidth - .5).toFixed(3));
+      hp.style.setProperty('--py', (e.clientY / innerHeight - .5).toFixed(3));
+    }, { passive: true });
+  }
 })();
