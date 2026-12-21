@@ -456,19 +456,33 @@ details>div p{margin-bottom:.7rem}
 
 /* intro */
 html.intro-on{overflow:hidden}
-.intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;pointer-events:all}
-.intro .ic{position:absolute;top:0;bottom:0;width:50.2%;background:radial-gradient(120% 90% at 50% 50%,#3a1015,#1b0709);transition:transform 1.2s cubic-bezier(.77,0,.18,1) .15s}
+.intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;pointer-events:all;overflow:hidden}
+.intro .ic{position:absolute;top:0;bottom:0;width:50.2%;background:radial-gradient(120% 90% at 50% 50%,#3a1015,#120506);transition:transform 1.7s cubic-bezier(.77,0,.18,1) .35s;z-index:0}
 .intro .ic-l{left:0}.intro .ic-r{right:0}
 .intro.out .ic-l{transform:translateX(-101%)}.intro.out .ic-r{transform:translateX(101%)}
-.intro-c{position:relative;text-align:center;display:grid;justify-items:center;gap:1.3rem;transition:opacity .6s,transform .9s}
-.intro.out .intro-c{opacity:0;transform:scale(1.08)}
-.intro-logo{width:clamp(220px,40vw,520px);opacity:0;transform:scale(.94);animation:inLogo 1.4s .3s cubic-bezier(.2,.7,.2,1) forwards,logoShimmer 2.4s .5s ease-in-out infinite}
-.intro-line{height:1px;width:0;background:linear-gradient(90deg,transparent,#e8cf8f,transparent);animation:inLine 1.3s 1s ease forwards}
-.intro-tag{font:italic 300 clamp(1.05rem,2vw,1.5rem) var(--serif,'Cormorant Garamond',serif);letter-spacing:.22em;text-transform:uppercase;color:#d9bf7f;opacity:0;animation:inTag 1s 1.7s ease forwards;margin:0;font-style:normal;font-family:var(--sans);font-size:.78rem}
-.intro-skip{position:absolute;right:1.5rem;bottom:1.5rem;background:none;border:1px solid rgba(201,163,90,.5);color:#d9bf7f;font:500 .68rem var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:.55rem 1rem;border-radius:999px;cursor:pointer;opacity:0;animation:inTag .8s 1s forwards}
+.in-glow{position:absolute;left:50%;top:50%;width:90vmax;height:90vmax;margin:-45vmax 0 0 -45vmax;background:radial-gradient(closest-side,rgba(241,220,164,.34),rgba(201,163,90,.12) 40%,transparent 70%);opacity:0;transform:scale(.2);animation:inGlow 3.4s 1.1s cubic-bezier(.2,.7,.2,1) forwards;z-index:1}
+.intro.out .in-glow{transition:opacity 1s;opacity:0;animation:none}
+.in-vline{position:absolute;left:50%;top:50%;width:1px;height:0;background:linear-gradient(#f1dca4,#c9a35a);box-shadow:0 0 18px 2px rgba(241,220,164,.7);transform:translate(-50%,-50%);animation:inV 1.3s .2s cubic-bezier(.6,0,.2,1) forwards;z-index:2}
+.in-dust{position:absolute;inset:0;z-index:2;pointer-events:none}
+.in-dust s{position:absolute;border-radius:50%;background:radial-gradient(#fff3c4,#c9a35a 60%,transparent);opacity:0;animation:inDust 6s linear infinite}
+.intro-c{position:relative;z-index:3;text-align:center;display:grid;justify-items:center;gap:1.5rem;transition:opacity .9s,transform 1.4s cubic-bezier(.6,0,.2,1)}
+.intro.out .intro-c{opacity:0;transform:scale(1.18)}
+.intro-logo{width:clamp(240px,46vw,620px);clip-path:inset(0 50% 0 50%);opacity:0;animation:inLogo 1.8s 1.2s cubic-bezier(.6,0,.15,1) forwards,logoShimmer 2.6s 2.6s ease-in-out infinite}
+.intro-line{height:1px;width:0;background:linear-gradient(90deg,transparent,#f1dca4,transparent);animation:inLine 1.6s 2.4s ease forwards}
+.in-steps{list-style:none;margin:.4rem 0 0;padding:0;display:flex;gap:clamp(1.4rem,5vw,4rem);justify-content:center}
+.in-steps li{opacity:0;transform:translateY(16px);filter:blur(6px);display:grid;gap:.35rem;justify-items:center;animation:inStep 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.in-steps li:nth-child(1){animation-delay:3.2s}.in-steps li:nth-child(2){animation-delay:4s}.in-steps li:nth-child(3){animation-delay:4.8s}
+.in-steps em{font:italic 300 1rem var(--serif,'Cormorant Garamond',serif);color:#c9a35a;letter-spacing:.2em}
+.in-steps span{font:400 clamp(1.3rem,3vw,2.2rem) var(--serif,'Cormorant Garamond',serif);letter-spacing:.34em;text-transform:uppercase;color:#f7eee5;padding-left:.34em}
+.intro-tag{font:500 .78rem var(--sans);letter-spacing:.34em;text-transform:uppercase;color:#d9bf7f;opacity:0;animation:inTag 1.2s 5.7s ease forwards;margin:.6rem 0 0}
+.intro-skip{position:absolute;z-index:4;right:1.5rem;bottom:1.5rem;background:none;border:1px solid rgba(201,163,90,.5);color:#d9bf7f;font:500 .68rem var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:.55rem 1rem;border-radius:999px;cursor:pointer;opacity:0;animation:inTag .8s 1s forwards}
 .intro-skip:hover{background:var(--goldgrad);color:#2b0e10}
-.intro.out .intro-skip{display:none}
-.intro.out{pointer-events:none}
-@keyframes inLogo{to{opacity:1;transform:none}}
-@keyframes inLine{to{width:min(60vw,420px)}}
+.intro.out .intro-skip{display:none}.intro.out{pointer-events:none}
+@keyframes inV{0%{height:0}60%{height:34vh}100%{height:34vh;opacity:0}}
+@keyframes inLogo{0%{opacity:0;clip-path:inset(0 50% 0 50%)}20%{opacity:1}100%{opacity:1;clip-path:inset(-20% -2% -20% -2%)}}
+@keyframes inLine{to{width:min(64vw,520px)}}
+@keyframes inStep{to{opacity:1;transform:none;filter:none}}
 @keyframes inTag{to{opacity:1}}
+@keyframes inGlow{0%{opacity:0;transform:scale(.2)}35%{opacity:1}100%{opacity:.75;transform:scale(1)}}
+@keyframes inDust{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-38vh)}}
+@media(max-width:640px){.in-steps{gap:1.1rem}.in-steps span{letter-spacing:.2em;font-size:1.1rem}}

@@ -49,12 +49,15 @@ GUIDES = [
 ]
 
 
-INTRO = '''<div class="intro" id="intro" aria-hidden="true"><i class="ic ic-l"></i><i class="ic ic-r"></i>
-<div class="intro-c"><span class="logo-gold intro-logo" style="--logo:url(__P__img/PA-logo.png)"></span><b class="intro-line"></b><p class="intro-tag">Kolm sammu · Üks rituaal</p></div>
+INTRO = '''<div class="intro" id="intro" aria-hidden="true"><i class="ic ic-l"></i><i class="ic ic-r"></i><div class="in-dust"></div><i class="in-glow"></i><i class="in-vline"></i>
+<div class="intro-c"><span class="logo-gold intro-logo" style="--logo:url(__P__img/PA-logo.png)"></span><b class="intro-line"></b>
+<ol class="in-steps"><li><em>I</em><span>Puhasta</span></li><li><em>II</em><span>Toida</span></li><li><em>III</em><span>Elusta</span></li></ol>
+<p class="intro-tag">Kolm sammu · Üks rituaal</p></div>
 <button class="intro-skip" type="button">Jäta vahele</button></div>
 <script>(function(){var d=document.documentElement,i=document.getElementById('intro');try{if(sessionStorage.getItem('pa-intro')||matchMedia('(prefers-reduced-motion:reduce)').matches){i.remove();return}}catch(e){}
-d.classList.add('intro-on');function end(){if(!i.parentNode)return;i.classList.add('out');d.classList.remove('intro-on');try{sessionStorage.setItem('pa-intro','1')}catch(e){}setTimeout(function(){i.remove()},1400)}
-setTimeout(end,3300);i.querySelector('.intro-skip').onclick=end;})();</script>'''
+d.classList.add('intro-on');var du=i.querySelector('.in-dust');for(var k=0;k<46;k++){var s=document.createElement('s'),z=1+Math.random()*3;s.style.cssText='left:'+Math.random()*100+'%;top:'+(55+Math.random()*50)+'%;width:'+z+'px;height:'+z+'px;animation-delay:'+(Math.random()*5).toFixed(2)+'s;animation-duration:'+(4+Math.random()*4).toFixed(2)+'s';du.appendChild(s)}
+var t;function end(){if(!i.parentNode)return;clearTimeout(t);i.classList.add('out');d.classList.remove('intro-on');try{sessionStorage.setItem('pa-intro','1')}catch(e){}setTimeout(function(){i.remove()},2000)}
+t=setTimeout(end,7600);i.querySelector('.intro-skip').onclick=end;})();</script>'''
 
 def shell(depth, title, desc, body, current='', hero_home=False, og=None, extra_css='', extra_js='', body_class=''):
     P = '../' * depth
