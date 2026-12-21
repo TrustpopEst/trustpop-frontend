@@ -6,6 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, '_src')
 D = json.load(open(SRC + '/data.json'))
 MP, CARDS, POSTS, PRODS = D['map'], D['cards'], D['posts'], D['prods']
+for _p in POSTS: _p['summ'] = re.sub(r'\s*Rohkem$', '', _p['summ']).strip()
 SHOP = 'https://placentactive.ee'
 esc = html.escape
 
@@ -37,7 +38,7 @@ def write(path, content):
 NAV = [
     ('pood.html', 'E-pood'), ('platsenta-ekstrakt.html', 'Platsentaekstrakt'),
     ('juuksehooldusrutiin.html', 'Rutiin'), ('kkk.html', 'KKK'),
-    ('blogi.html', 'Blogi'), ('meie-lugu.html', 'Meie lugu'),
+    ('blogi.html', 'Blogi'), ('meie-lugu.html', 'Meie lugu'), ('rituaal.html', 'Rituaal'),
 ]
 GUIDES = [
     ('juuksehooldusrutiin.html', 'Juuksehooldusrutiin: kolm sammu'),
@@ -48,7 +49,7 @@ GUIDES = [
 ]
 
 
-def shell(depth, title, desc, body, current='', hero_home=False, og=None):
+def shell(depth, title, desc, body, current='', hero_home=False, og=None, extra_css='', extra_js='', body_class=''):
     P = '../' * depth
     nav = ''.join(f'<a href="{P}{h}"{" aria-current=page" if h == current else ""}>{t}</a>' for h, t in NAV)
     mnav = nav + f'<a href="{P}kontakt.html">Kontakt</a><a href="{P}edasimuujad.html">Edasimüüjad</a>'
@@ -66,13 +67,15 @@ def shell(depth, title, desc, body, current='', hero_home=False, og=None):
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="{P}img/favicon.png">
 <link rel="stylesheet" href="{P}style.css">
+{extra_css and f'<link rel="stylesheet" href="{P}{extra_css}">'}
 </head>
-<body{' class="home"' if hero_home else ''}>
+<body{(' class="' + ('home ' if hero_home else '') + body_class + '"') if (hero_home or body_class) else ''}>
 <a class="skip" href="#main">Jäta vahele ja tutvu sisuga</a>
 <div class="bar">TASUTA tarne pakiautomaati alates 45 € · 60 päeva tasuta tagastusõigus · Osta kohe, maksa hiljem</div>
 <header class="nav" id="nav">
   <a class="logo" href="{P}index.html" aria-label="Placent Active"><span class="logo-gold" role="img" aria-label="Placent Active" style="--logo:url({P}img/PA-logo.png)"></span></a>
   <nav aria-label="Peamenüü">{nav}</nav>
+  <a class="lang" href="__LANG__" hreflang="en" lang="en" aria-label="English">EN</a>
   <a class="btn btn-sm" href="{P}pood.html">OSTA</a>
   <button class="burger" id="burger" aria-label="Menüü" aria-expanded="false"><span></span><span></span></button>
 </header>
@@ -86,11 +89,12 @@ def shell(depth, title, desc, body, current='', hero_home=False, og=None):
       <p>Juuksehooldus platsentaekstraktiga. Valmistatud Itaalias. Apteekrite soovitus aastast 2008.</p></div>
     <div><h4>Pood</h4><a href="{P}pood.html">Kõik tooted</a><a href="{P}tooted/juuksekasvu-enimmuudud.html">Enimmüüdud komplekt</a><a href="{P}tooted/juuksekasvu-seerum.html">Seerum</a><a href="{P}edasimuujad.html">Edasimüüjad</a></div>
     <div><h4>Juhendid</h4>{''.join(f'<a href="{P}{h}">{t}</a>' for h, t in GUIDES)}<a href="{P}kkk.html">KKK</a></div>
-    <div><h4>Info</h4><a href="{P}meie-lugu.html">Meie lugu</a><a href="{P}blogi.html">Blogi</a><a href="{P}kontakt.html">Kontakt</a><a href="{P}loosi-tingimused.html">Jõululoosi tingimused</a></div>
+    <div><h4>Info</h4><a href="{P}rituaal.html">Rituaal</a><a href="{P}meie-lugu.html">Meie lugu</a><a href="{P}blogi.html">Blogi</a><a href="{P}kontakt.html">Kontakt</a><a href="{P}loosi-tingimused.html">Jõululoosi tingimused</a></div>
   </div>
   <p class="legal">Placent Store OÜ · Registrikood 17654102 · Pärnu mnt 18, 10141 Tallinn · <a href="mailto:info@placentactive.ee">info@placentactive.ee</a> · Klienditugi: E–R kell 10:00–16:00</p>
 </footer>
 <script src="{P}script.js"></script>
+{extra_js and f'<script src="{P}{extra_js}"></script>'}
 </body>
 </html>
 '''
@@ -400,7 +404,7 @@ def blog_pages():
     for k, (p, img) in enumerate(cards):
         nxt = cards[(k + 1) % len(cards)][0]
         rel = ''.join(f'<a href="{c["slug"]}.html">{esc(c["title"])}</a>' for c, _ in cards if c['slug'] != p['slug'])[:0]
-        more = ''.join(f'<article class="post"><a href="{c["slug"]}.html">{f"<div class=pic><img src=../{im} alt= loading=lazy></div>" if im else ""}</a><h3><a href="{c["slug"]}.html">{esc(c["title"])}</a></h3></article>' for c, im in cards if c['slug'] != p['slug'])
+        more = ''.join(f'<article class="post"><a href="{c["slug"]}.html">{f'<div class="pic"><img src="../{im}" alt="" loading="lazy"></div>' if im else ""}</a><h3><a href="{c["slug"]}.html">{esc(c["title"])}</a></h3></article>' for c, im in cards if c['slug'] != p['slug'])
         more = ''.join(re.findall(r'<article.*?</article>', more, re.S)[:3])
         body = clean_body(p['body'], 1)
         body = re.sub(r'^\s*<h2>.*?</h2>', '', body, count=1, flags=re.S)  # title is in hero
@@ -458,14 +462,110 @@ def home():
     write('index.html', shell(0, 'Placent Active — Kolm sammu tervemate juusteni', 'Juuksehooldus platsentaekstraktiga. Šampoon, palsam ja seerum — valmistatud Itaalias, soovitatud apteekrite poolt aastast 2008.', m, '', hero_home=True))
 
 
+# ---------- luxury landing page ----------
+def luxe_page():
+    words = "Platsentaekstrakt, keratiin, siidiproteiin ja glütseriin — hoolikalt valitud koostisosad, mis toidavad juukseid seestpoolt. Šampoon, palsam ja seerum: kolm sammu tervemate juusteni."
+    gold = {"Platsentaekstrakt,", "keratiin,", "siidiproteiin", "glütseriin", "kolm", "sammu", "tervemate", "juusteni."}
+    wspans = ''.join(f'<span class="w{" g" if w in gold else ""}">{esc(w)}</span> ' for w in words.split())
+    steps = [
+        ('I', 'Šampoon', 'Puhasta', 'Tee juuksed märjaks. Kanna väike kogus šampooni peanahale, masseeri õrnalt ja loputa hoolikalt.', 'sampoon-250-uus-silt-75d8d.jpg', 'placent-active-juuksekasvu-sampoon', 'Šampoon 250 ml'),
+        ('II', 'Palsam', 'Toida', 'Pärast šampooni kanna palsam juuste keskpikkusele ja otstesse. Lase paar minutit mõjuda ning loputa hoolikalt.', 'Placent_Active0169-60013.jpg', 'juuksekasvu-palsam', 'Palsam 250 ml'),
+        ('III', 'Seerum', 'Elusta', 'Kanna ühe ampulli sisu niiskele peanahale ja juuksejuurtele, masseeri õrnalt. Seerumit ei pea loputama.', 'seerum-3kuud-ilma-margita-ec56e.jpg', 'juuksekasvu-seerum', 'Seerum 15 × 5 ml'),
+    ]
+    panels = ''.join(f'''<article class="lx-panel" data-i="{n}">
+      <div class="lx-pic"><img src="img/p/{img}" alt="{esc(t)}" loading="lazy" width="700" height="700"></div>
+      <div class="lx-copy"><span class="lx-num">{n}</span><p class="lx-kicker">{k}</p><h3>{t}</h3><p>{esc(d)}</p><a class="lx-link" href="tooted/{h}.html">{esc(pn)} →</a></div>
+    </article>''' for n, t, k, d, img, h, pn in steps)
+    ings = [('P', 'Platsentaekstrakt', 'Looduslikud kasvufaktorid, aminohapped, valgud ja vitamiinid.'), ('K', 'Keratiin', 'Tugevdab juukseid ning muudab need siledamaks ja elastsemaks.'), ('S', 'Siidiproteiin', 'Niisutab, ennetab kuivust ja taltsutab kahu.'), ('G', 'Glütseriin', 'Hoiab juuste niiskustasakaalu ja vähendab murdumist.')]
+    ing_html = ''.join(f'<li><span>{a}</span><div><h4>{b}</h4><p>{c}</p></div></li>' for a, b, c in ings)
+    quotes = [("Mu juuksed on elus esimest korda nii pikad, kui nad hetkel on.", "K."), ("Juuksed kasvavad mühinal ja on nii pehmed ja terved.", "Kersti"), ("Pani juuksed särama ja kasvama ning andis elujõu.", "Kaia")]
+    qh = ''.join(f'<figure class="lx-q{" on" if i == 0 else ""}"><blockquote>{q}</blockquote><figcaption>— {w}</figcaption></figure>' for i, (q, w) in enumerate(quotes))
+    body = f'''
+<section class="lx-hero" id="top">
+  <video class="lx-bg" muted loop playsinline preload="none" poster="vid/hair-flow.jpg" data-src="vid/hair-flow.mp4" aria-hidden="true"></video>
+  <div class="lx-veil"></div><canvas class="lx-dust" aria-hidden="true"></canvas>
+  <p class="lx-corner l">Aastast 2008</p><p class="lx-corner r">Valmistatud Itaalias</p>
+  <div class="lx-hero-in">
+    <span class="lx-mark" aria-hidden="true">PA</span>
+    <p class="lx-eyebrow">Placent Active</p>
+    <h1>Juuste <em>taastumise</em> kunst</h1>
+    <p class="lx-sub">Kolm sammu. Üks rituaal.</p>
+    <div class="lx-cta"><a class="btn btn-light" href="#rituaal">ALUSTA RITUAALI</a><a class="lx-ghost" href="pood.html">Vaata tooteid</a></div>
+  </div>
+  <span class="lx-line" aria-hidden="true"></span>
+</section>
+
+<section class="lx-manifesto"><div class="lx-wrap"><p class="lx-eyebrow">Manifest</p><p class="lx-words" id="words">{wspans}</p></div></section>
+
+<section class="lx-ritual" id="rituaal">
+  <div class="lx-ritual-grid">
+    <div class="lx-sticky"><p class="lx-eyebrow dark">Rituaal</p><h2>Kolm <em>sammu</em></h2><p class="lx-lead">Šampoon puhastab, palsam toidab pikkusi, seerum hoolitseb peanaha eest.</p><ol class="lx-prog"><li data-i="I">I</li><li data-i="II">II</li><li data-i="III">III</li></ol></div>
+    <div class="lx-panels">{panels}</div>
+  </div>
+</section>
+
+<section class="lx-ings"><div class="lx-wrap"><p class="lx-eyebrow">Koostis</p><h2>Looduse jõud, <em>teaduse täpsus</em></h2><ul class="lx-ing-list">{ing_html}</ul></div></section>
+
+<section class="lx-numbers"><div class="lx-wrap lx-num-grid">
+  <div><b data-n="50000" data-suffix="+">50 000+</b><span>rahulolevat klienti</span></div>
+  <div><b data-n="2008">2008</b><span>apteekrid soovitavad</span></div>
+  <div><b data-n="4.8" data-dec="1">4,8</b><span>enimmüüdud komplekti hinnang (292 arvustust)</span></div>
+  <div><b data-n="60">60</b><span>päeva tasuta tagastusõigus</span></div>
+</div></section>
+
+<section class="lx-films"><div class="lx-wrap lx-films-grid">
+  <figure class="lx-film a">{video('', 'serum-pour', '')}</figure>
+  <div class="lx-films-copy"><p class="lx-eyebrow">Kogemus</p><h2>Näe, kuidas <em>kasv algab</em></h2><p>Kanna seerum niiskele peanahale ja juuksejuurtele ning masseeri õrnalt. Tulemused on individuaalsed.</p></div>
+  <figure class="lx-film b">{video('', 'growth-5-weeks', '')}</figure>
+</div></section>
+
+<section class="lx-quotes"><div class="lx-wrap"><p class="lx-eyebrow">Klientide sõnad</p><div class="lx-qs">{qh}</div></div></section>
+
+<section class="lx-final">
+  <canvas class="lx-dust" aria-hidden="true"></canvas>
+  <div class="lx-wrap"><p class="lx-eyebrow">Placent Active</p><h2>Sinu rituaal <em>algab siin</em></h2>
+  <p class="lx-sub">Šampoon, palsam ja seerum meie enimmüüdud komplektis.</p>
+  <a class="btn btn-light" href="tooted/juuksekasvu-enimmuudud.html">VAATA KOMPLEKTI</a>
+  <ul class="lx-perks"><li>TASUTA tarne pakiautomaati alates 45 €</li><li>60 päeva tasuta tagastusõigus</li><li>Osta kohe, maksa hiljem</li></ul></div>
+</section>'''
+    return shell(0, 'Rituaal — Placent Active', 'Juuste taastumise kunst: kolm sammu, üks rituaal. Placent Active šampoon, palsam ja seerum.', body, 'rituaal.html', extra_css='luxe.css', extra_js='luxe.js', body_class='luxe')
+
+
+# ---------- language pipeline ----------
+def finalize_languages():
+    import sys
+    sys.path.insert(0, SRC)
+    import i18n
+    pages = sorted(f for f in glob.glob(ROOT + '/**/*.html', recursive=True)
+                   if '/_src/' not in f and '/en/' not in f)
+    rel = [os.path.relpath(f, ROOT) for f in pages]
+    EN = json.load(open(SRC + '/en.json')) if os.path.exists(SRC + '/en.json') else {}
+    allkeys, missing = [], set()
+    for r in rel:
+        src = open(os.path.join(ROOT, r)).read()
+        depth = r.count('/')
+        for k in i18n.page_keys(src):
+            if i18n.auto(k) is None and k not in allkeys: allkeys.append(k)
+        # Estonian: wire the language switch
+        write(r, src.replace('__LANG__', '../' * depth + 'en/' + r))
+        if EN:
+            en = i18n.to_en(src, EN, missing)
+            en = i18n.fix_paths(en, '../' * (depth + 1) + r)
+            write('en/' + r, en)
+    json.dump(allkeys, open(SRC + '/keys.json', 'w'), ensure_ascii=False, indent=0)
+    print('segments:', len(allkeys), '| missing translations:', len(missing))
+    if missing: json.dump(sorted(missing), open(SRC + '/missing.json', 'w'), ensure_ascii=False, indent=0)
+
+
 if __name__ == '__main__':
     # favicon
     from PIL import Image
     try:
         Image.open(ROOT + '/img/P-A_logo.png').convert('RGBA')
     except Exception: pass
-    home(); shop_page(); blog_pages(); simple_pages(); write('kkk.html', kkk_page())
+    write('rituaal.html', luxe_page()); home(); shop_page(); blog_pages(); simple_pages(); write('kkk.html', kkk_page())
     for slug, kw in [('juuksehooldusrutiin', dict(aside_img='wash')), ('seerumi-juhend', dict(aside_img='ampoules')), ('ampullide-kasutamine', dict(aside_video='serum-pour')), ('sampooni-valimine', dict(aside_img='pump-shampoo')), ('palsami-valimine', dict(aside_img='pump-conditioner'))]:
         write(slug + '.html', guide_page(slug, **kw))
     for p in PRODS: write(f'tooted/{p["handle"]}.html', product_page(p))
+    finalize_languages()
     print('built', len(glob.glob(ROOT + '/**/*.html', recursive=True)), 'pages')

@@ -445,3 +445,11 @@ details>div p{margin-bottom:.7rem}
 @keyframes logoShimmer{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
 .nav:not(.solid) .logo img,.nav .logo img{filter:none}
 @media(prefers-reduced-motion:reduce){.logo-gold{animation:none;background-position:30% 0}}
+
+/* language switch */
+.lang{font:500 .7rem var(--sans);letter-spacing:.2em;border:1px solid rgba(201,163,90,.6);color:var(--gold-hi);padding:.45rem .8rem;border-radius:999px;margin-left:auto;transition:background .4s,color .4s}
+.lang:hover{background:var(--goldgrad);color:#2b0e10;border-color:transparent}
+.nav.solid .lang{color:var(--gold-lo);border-color:rgba(155,116,48,.6)}
+.nav nav{margin-left:auto}
+.nav .lang{margin-left:0}
+@media(max-width:960px){.nav .lang{margin-left:auto}.nav .btn-sm{margin-left:0}}
